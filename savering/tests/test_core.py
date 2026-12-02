@@ -17,7 +17,7 @@ def _s():
 CASES = [
     ("save", lambda: isinstance(_s().save({'hp': 1}), int)),
     ("latest", lambda: (_s().save({'hp': 1}), _s().latest() == {'hp': 1})[1]),
-    ("rotate", lambda: (_s().save({'hp': 1}), _s().save({'hp': 2}), _s().latest()) == {'hp': 2}),
+    ("rotate", lambda: (_s().save({'hp': 1}), _s().save({'hp': 2}), _s().latest() == {'hp': 2})[2]),
     ("slot", lambda: (_s().save({'hp': 1}), _s().slot() == 0)[1]),
     ("corrupt", lambda: (_s().save({'hp': 1}), _s().corrupt(0), isinstance(_s().latest(), (dict, type(None))))[2]),
     ("all_bad", lambda: (_s().save({'hp': 1}), _s().corrupt(0), _s().latest())[2] is None),
